@@ -31,21 +31,33 @@ public class Timer : MonoBehaviour
 
     // Event invoke at the end of _delayToEvent
     public event Action OnEndDelay;
-  
+
     #region Getters
     // getters
 
-    // return current timer (float with 2 decimal)
+    
+    /// <summary>
+    /// return current time (float with 2 decimal)
+    /// </summary>
+    /// <returns>returns a float rounded to 2 decimal</returns>
     public float GetTimeRounded()
     {
         return (float)Math.Round(_currentTime, 2);
     }
-    // return current timer (float not rounded)
+    
+    /// <summary>
+    /// return current timer (float not rounded)
+    /// </summary>
+    /// <returns>returns a float (whole not rounded)</returns>
     public float GetTime()
     {
         return (float)Math.Round(_currentTime, 2);
     }
-    // return List of time Stamps recorded (List of float with 2 decimal)
+    
+    /// <summary>
+    /// return List of time Stamps recorded (List of float with 2 decimal)
+    /// </summary>
+    /// <returns>return a list of float (rounded with 2 decimal)</returns>
     public List<float> GetTimeStampsList()
     {
         return _timeStampsList;
@@ -54,30 +66,44 @@ public class Timer : MonoBehaviour
 
     #region Void public Method
 
-    // Start the timer or restart after pause
+    
+    /// <summary>
+    /// Start the timer or restart after pause
+    /// </summary>
+    /// <returns></returns>
     public void PlayMode()
     {
         _isPlaying = true;
         OnTimerStart?.Invoke();
     }
-    // Pause the timer
+    /// <summary>
+    /// Pause the timer
+    /// </summary>
     public void PauseGame()
     {
         _isPlaying = false;
         OnTimerPause?.Invoke();
     }
-    // Reset the timer to 0
+    /// <summary>
+    /// Reset the timer to 0
+    /// </summary>
     public void ResetCustomTimer()
     {
         _currentTime = 0;
         OnTimerReset?.Invoke();
     }
-    // Add a new Time Stamp to _timeStampsList (list of float)
+    /// <summary>
+    /// Add a new Time Stamp to _timeStampsList (list of float)
+    /// </summary>
     public void RegisterTimeStamp()
     {
         _timeStampsList.Add(GetTime());
         OnTimeStampRecord?.Invoke();
     }
+    /// <summary>
+    /// Set a time limit/delay, at the end of the delay, the OnEndDelay Event will be triggered
+    /// </summary>
+    /// <param name="delay">(float) Time Limit/delay</param>
     public void SetDelayToEvent(float delay)
     {
         _delayToEvent = delay;
