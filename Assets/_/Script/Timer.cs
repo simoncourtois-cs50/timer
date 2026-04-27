@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
 public class Timer : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI _timerText;
-
-    [SerializeField] private float _delayToEvent;
+   
+    // delay before trigger event (OnEndDelay)
+    private float _delayToEvent;
 
     // current timer
     private float _currentTime;
@@ -32,12 +31,17 @@ public class Timer : MonoBehaviour
 
     // Event invoke at the end of _delayToEvent
     public event Action OnEndDelay;
-
+  
     #region Getters
     // getters
 
     // return current timer (float with 2 decimal)
-    public float GetCustomTimer()
+    public float GetTimeRounded()
+    {
+        return (float)Math.Round(_currentTime, 2);
+    }
+    // return current timer (float not rounded)
+    public float GetTime()
     {
         return (float)Math.Round(_currentTime, 2);
     }
@@ -48,7 +52,7 @@ public class Timer : MonoBehaviour
     }
     #endregion
 
-    #region Void Method
+    #region Void public Method
 
     // Start the timer or restart after pause
     public void PlayMode()
@@ -71,8 +75,12 @@ public class Timer : MonoBehaviour
     // Add a new Time Stamp to _timeStampsList (list of float)
     public void RegisterTimeStamp()
     {
-        _timeStampsList.Add(GetCustomTimer());
+        _timeStampsList.Add(GetTime());
         OnTimeStampRecord?.Invoke();
+    }
+    public void SetDelayToEvent(float delay)
+    {
+        _delayToEvent = delay;
     }
     #endregion
 
@@ -80,16 +88,10 @@ public class Timer : MonoBehaviour
     private void Update()
     {
 
-        DisplayTimer();
         CountTime();
         CheckDelayEvent();
     }
-    private void DisplayTimer()
-    {
-        
-        string timeText = $"Time : {GetCustomTimer()} s.";
-        _timerText.text = timeText;
-    }
+  
     // Increment delta time each frame while _isPlaying is true
     private void CountTime()
     {
